@@ -22,8 +22,9 @@ function escapeHTML(str) {
   if (!iframe) return;
   if (isPlaceholder(DEMO_LINKS.form)) {
     iframe.style.display = 'none';
-    fallback.style.display = 'block';
+    if (fallback) fallback.style.display = 'block';
   } else {
+    if (fallback) fallback.style.display = 'none';
     iframe.src = DEMO_LINKS.form;
   }
 })();
